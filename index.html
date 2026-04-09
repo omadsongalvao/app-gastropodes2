@@ -44,6 +44,17 @@ input, select { margin-top:5px; margin-bottom:10px; width:100%; padding:5px; }
 </div>
 
 <div class="box">
+<h3>🌿 Compartimento da Floresta</h3>
+<div id="compartimento">
+<label><input type="checkbox" value="Solo"> Solo</label><br>
+<label><input type="checkbox" value="Tronco"> Tronco</label><br>
+<label><input type="checkbox" value="Folha"> Folha</label><br>
+<label><input type="checkbox" value="Pneumatoforos"> Pneumatóforos</label><br>
+<label><input type="checkbox" value="Outro"> Outro</label>
+</div>
+</div>
+
+<div class="box">
 <h3>📏 Tamanho</h3>
 <select id="tamanho">
 <option>Grande</option>
@@ -58,10 +69,10 @@ input, select { margin-top:5px; margin-bottom:10px; width:100%; padding:5px; }
 <h3>🌳 Estrutura da Árvore</h3>
 
 <label>CAP (cm)</label>
-<input type="number" id="cap" placeholder="Ex: 45.3">
+<input type="number" id="cap">
 
 <label>Altura (m)</label>
-<input type="number" id="altura" placeholder="Ex: 3.5">
+<input type="number" id="altura">
 </div>
 
 <div class="box">
@@ -76,7 +87,7 @@ input, select { margin-top:5px; margin-bottom:10px; width:100%; padding:5px; }
 </div>
 
 <button onclick="salvar()">💾 Salvar</button>
-<button onclick="baixar()">📥 Baixar Excel</button>
+<button onclick="baixar()">📥 Baixar CSV</button>
 
 <script>
 let lat="", lon="";
@@ -96,17 +107,15 @@ function getValues(id){
 
 function salvar(){
 
- let cap = document.getElementById("cap").value;
- let altura = document.getElementById("altura").value;
-
  let dados = {
   arvores: getValues("arvores"),
   gastropodes: getValues("gastro"),
+  compartimento: getValues("compartimento"),
   tamanho: document.getElementById("tamanho").value,
   quantidade: document.getElementById("quantidade").value,
   salinidade: document.getElementById("salinidade").value,
-  cap,
-  altura,
+  cap: document.getElementById("cap").value,
+  altura: document.getElementById("altura").value,
   lat,
   lon,
   data: new Date().toISOString()
@@ -122,10 +131,10 @@ function salvar(){
 function baixar(){
  let banco = JSON.parse(localStorage.getItem("dados")||"[]");
 
- let csv = "arvores,gastropodes,tamanho,quantidade,salinidade,cap,altura,lat,lon,data\n";
+ let csv = "arvores,gastropodes,compartimento,tamanho,quantidade,salinidade,cap,altura,lat,lon,data\n";
 
  banco.forEach(d=>{
-  csv += `${d.arvores},${d.gastropodes},${d.tamanho},${d.quantidade},${d.salinidade},${d.cap},${d.altura},${d.lat},${d.lon},${d.data}\n`;
+  csv += `${d.arvores},${d.gastropodes},${d.compartimento},${d.tamanho},${d.quantidade},${d.salinidade},${d.cap},${d.altura},${d.lat},${d.lon},${d.data}\n`;
  });
 
  let blob = new Blob([csv], {type:"text/csv"});
@@ -135,7 +144,7 @@ function baixar(){
  a.click();
 }
 
-// ativar offline
+// offline
 if ("serviceWorker" in navigator) {
  navigator.serviceWorker.register("service-worker.js");
 }
